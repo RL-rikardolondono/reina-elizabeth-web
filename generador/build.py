@@ -86,7 +86,7 @@ def pie():
     c = SITIO
     cols = ''.join(f'<div><h4>{e(t)}</h4>{h}</div>' for t, h in c['pie'])
     return f'''<footer><div class="wrap"><div class="cols">{cols}</div>
-<div class="cred">{SKYNET_SVG} Sitio desarrollado por SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758 · © {ANIO} {e(c["nombre_corto"])} · <a class="ingresar" href="/admin/" rel="nofollow">Ingresar (equipo)</a> · <a class="ingresar" href="https://agenda-ia.skynetgenesis.com/" target="_blank" rel="nofollow noopener">Agenda-IA (funcionarios)</a></div>
+<div class="cred">{SKYNET_SVG} Sitio desarrollado por <a href="https://skynetgenesis.com/" target="_blank" rel="noopener">SkyNet Genesis</a> · contacto@skynetgenesis.com · WhatsApp 304 437 5758 · © {ANIO} {e(c["nombre_corto"])} · <a class="ingresar" href="/admin/" rel="nofollow">Ingresar (equipo)</a> · <a class="ingresar" href="https://agenda-ia.skynetgenesis.com/" target="_blank" rel="nofollow noopener">Agenda-IA (funcionarios)</a></div>
 </div></footer>
 <script src="/docs.js" defer></script>
 <script src="https://skynetgenesis.com/jeins/widget.js?v=3" defer></script>
