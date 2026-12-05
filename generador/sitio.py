@@ -24,8 +24,8 @@ SITIO = {
     'marca_html': 'REINA <span>ELIZABETH</span>', 'lema_corto': 'IPS · Santa Marta',
     'aviso_top': f'Citas y servicios a domicilio · WhatsApp <a href="https://wa.me/{WA}">312 888 6611</a> · Calle 22 No. 18-18, Santa Marta',
     'nombre_noticias': 'Noticias de Reina Elizabeth', 'nombre_galeria': 'Nuestra IPS', 'ejemplo_clave': 'Reina Elizabeth 2026',
-    'colores': '--azul:#0B4F8A;--azul-osc:#073560;--celeste:#14A38B;--naranja:#14A38B;--cta-txt:#fff;--oro-osc:#0E8571;--oro-suave:#E3F6F2;--verde:#1F8A4C;--fondo:#F4F8FB;--fondo2:#E8F1FA;--sup:#fff;--texto:#1C2B39;--suave:#5D6B78;--borde:#DCE5EE',
-    'css': '.marca span{color:#7FE0CF}.marca img{width:auto;height:52px}.etq{color:#fff}.pill.n{color:#fff}.cifra{border-top-color:var(--celeste)}',
+    'colores': '--azul:#0B508B;--azul-osc:#083B66;--celeste:#1866B0;--naranja:#1866B0;--cta-txt:#fff;--oro-osc:#13599C;--oro-suave:#E8F1FA;--verde:#1F8A4C;--fondo:#F4F8FB;--fondo2:#E8F1FA;--sup:#fff;--texto:#1C2B39;--suave:#5D6B78;--borde:#DCE5EE',
+    'css': '.marca span{color:#A9D0F5}.marca img{width:auto;height:52px}.etq{color:#fff}.pill.n{color:#fff}.cifra{border-top-color:var(--celeste)}',
     'imagenes': {
         'logo.png': '2025/05/oso2re.png',
         'oso-grande.png': '2025/05/cropped-oso2re.png',
