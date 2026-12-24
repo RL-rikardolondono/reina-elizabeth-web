@@ -50,7 +50,7 @@ SITIO = {
                        ('Solicitar consulta', f'https://wa.me/{WA}?text=Hola%2C%20quiero%20solicitar%20una%20consulta')]),
         ('Educación y docencia', [('Eventos académicos', '/educacion/#eventos'), ('Test Atencional Básico', f'{RAIZ}/test-deficit-atencional.html'),
                                   ('Mapa de Sueño', f'{RAIZ}/mapasueno/mapasueno'), ('Test Atención y Vigilia', f'{RAIZ}/atencionyvigiliatest/atencionyvigiliatest'),
-                                  ('Test de Memoria', f'{RAIZ}/memoria/memoria')]),
+                                  ('Test de Memoria', '/test-memoria/')]),
         ('Resultados de laboratorio', [('Mabel Otero', 'https://labmabelotero.com/'), ('Synlab', 'https://synlab.es/descargar-resultados'),
                                        ('Radiólogos Asociados', 'https://portalpaciente.rras-radioimagenes.com/Identity/Account/Login'),
                                        ('Imag', 'https://resultados.imagcentroradiologico.com:8443/PortalDicom/login')]),
@@ -182,7 +182,7 @@ EDUCACION = {'ruta': 'educacion/index.html', 'titulo': 'Educación y docencia ·
 <a class="acceso" href="{RAIZ}/test-deficit-atencional.html" target="_blank" rel="noopener"><span class="ico">TA</span><span><b>Test Atencional Básico</b><small>Autoevaluación de atención</small></span></a>
 <a class="acceso" href="{RAIZ}/mapasueno/mapasueno" target="_blank" rel="noopener"><span class="ico">MS</span><span><b>Mapa de Sueño</b><small>Dificultades para dormir</small></span></a>
 <a class="acceso" href="{RAIZ}/atencionyvigiliatest/atencionyvigiliatest" target="_blank" rel="noopener"><span class="ico">AV</span><span><b>Test Atención y Vigilia</b><small>Atención sostenida</small></span></a>
-<a class="acceso" href="{RAIZ}/memoria/memoria" target="_blank" rel="noopener"><span class="ico">TM</span><span><b>Test de Memoria</b><small>Evaluación integral de la memoria</small></span></a>
+<a class="acceso" href="/test-memoria/"><span class="ico">TM</span><span><b>Test de Memoria</b><small>Evaluación integral de la memoria</small></span></a>
 </div><p class="sub-t" style="margin-top:12px;font-size:.88rem">Los tests son orientativos y no reemplazan una valoración profesional.</p></aside></div></div></section>'''}
 
 INSTITUCION = {'ruta': 'institucion/index.html', 'titulo': 'Nuestra institución · Reina Elizabeth IPS', 'descripcion': 'Quiénes somos, SG-SST y trabaja con nosotros.', 'cuerpo': f'''

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de Evaluación Integral de la Memoria | Clínica Reina Elizabeth IPS</title>
+<meta name="description" content="Autoevaluación orientativa de seis dominios de la memoria (trabajo, corto plazo, largo plazo, episódica, semántica y prospectiva). Clínica Reina Elizabeth IPS, Santa Marta.">
+<link rel="icon" href="/img/logo.png">
+<link rel="canonical" href="https://www.reinaelizabeth.com/test-memoria/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0B4F8A; --azul2:#1867B0; --verde:#14A38B; --verde-osc:#0E8571; --wa:#1F8A4C;
+    --fondo:#F4F8FB; --blanco:#FFFFFF; --texto:#1C2B39; --suave:#5D6B78; --borde:#DCE5EE;
+    --azul-suave:#E8F1FA; --verde-suave:#E3F6F2; --amarillo:#C98A0B; --amarillo-suave:#FFF6E2;
+    --rojo:#C0392B; --rojo-suave:#FDECEA;
+    --sombra:0 4px 16px rgba(11,79,138,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Public Sans',system-ui,sans-serif;background:var(--fondo);color:var(--texto);padding-bottom:50px}
+  .barra-sup{background:var(--blanco);box-shadow:0 2px 10px rgba(11,79,138,.08);padding:10px 18px;display:flex;align-items:center;gap:10px}
+  .barra-sup img{height:38px;width:auto}
+  .barra-sup a{color:var(--azul);text-decoration:none;font-weight:700;font-size:.95rem}
+  header{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;padding:28px 20px 24px;text-align:center}
+  h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif;letter-spacing:.2px}
+  header h1{margin:0 0 6px;font-size:2rem}
+  header p{margin:4px 0;opacity:.93}
+  .contenedor{max-width:760px;margin:22px auto;padding:0 16px}
+  .tarjeta{background:var(--blanco);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:22px 22px;margin-bottom:18px}
+  .intro p{line-height:1.6;margin:8px 0}
+  .aviso{background:var(--amarillo-suave);border-left:4px solid var(--amarillo);padding:12px 14px;border-radius:8px;font-size:.92rem;color:#5e4300;line-height:1.5}
+  .progreso-wrap{max-width:760px;margin:16px auto 0;padding:0 16px}
+  .barra{height:10px;background:var(--azul-suave);border-radius:6px;overflow:hidden}
+  .barra-relleno{height:100%;width:0;background:linear-gradient(90deg,var(--azul),var(--verde));transition:width .3s ease}
+  .contador{text-align:right;font-size:.85rem;color:var(--suave);margin-top:4px}
+  fieldset{border:0;margin:0;padding:0}
+  .categoria{display:inline-block;background:var(--verde-suave);color:var(--verde-osc);font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+  legend{font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;line-height:1.3;color:var(--azul);margin:0 0 14px;padding:0}
+  .opciones label{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1.5px solid var(--borde);border-radius:10px;margin-bottom:10px;cursor:pointer;font-size:1rem;transition:background .15s,border-color .15s}
+  .opciones label:hover{border-color:var(--verde);background:var(--verde-suave)}
+  .opciones input{accent-color:var(--verde);width:20px;height:20px;flex-shrink:0}
+  .opciones label.seleccionada{border-color:var(--verde);background:var(--verde-suave);font-weight:600}
+  .navegacion{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+  button{border:none;border-radius:10px;padding:12px 22px;font:600 1rem 'Public Sans',sans-serif;cursor:pointer}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button:focus-visible,a:focus-visible,.opciones input:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+  .btn-primario{background:var(--azul);color:#fff}
+  .btn-primario:hover:not(:disabled){background:var(--azul2)}
+  .btn-secundario{background:var(--azul-suave);color:var(--azul)}
+  .btn-whatsapp{background:var(--wa);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:700;margin-top:10px}
+  .pantalla{display:none}
+  .pantalla.activa{display:block}
+  .resultado-nivel{text-align:center;padding:14px 8px 6px}
+  .puntaje{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:700;color:var(--azul)}
+  .puntaje span{font-size:1.3rem;color:var(--suave)}
+  .etiqueta-nivel{display:inline-block;padding:8px 18px;border-radius:24px;font-weight:700;margin-top:8px}
+  .nivel-bajo{background:var(--verde-suave);color:var(--verde-osc)}
+  .nivel-medio{background:var(--amarillo-suave);color:#8a5d00}
+  .nivel-alto{background:var(--rojo-suave);color:var(--rojo)}
+  .barra-dominio{margin-bottom:14px}
+  .barra-dominio .nombre{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:4px}
+  .barra-dominio .fondo{height:10px;background:var(--azul-suave);border-radius:6px;overflow:hidden}
+  .barra-dominio .relleno{height:100%;border-radius:6px}
+  .recomendaciones ul{padding-left:20px;line-height:1.65}
+  .separador{border:0;border-top:1px solid var(--borde);margin:22px 0}
+  .alerta{background:var(--rojo-suave);border-left:4px solid var(--rojo);padding:12px 14px;border-radius:8px;line-height:1.5;margin-top:14px}
+  .asesor{font-size:.88rem;color:var(--suave);text-align:center}
+  footer{text-align:center;font-size:.82rem;color:var(--suave);margin-top:26px;padding:0 20px;line-height:1.6}
+  footer a{color:var(--azul)}
+  .centro{text-align:center}
+  .oculto{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="barra-sup">
+  <a href="/"><img src="/img/logo.png" alt="Clínica Reina Elizabeth IPS"></a>
+  <a href="/">Clínica Reina Elizabeth IPS</a>
+</div>
+
+<header>
+  <h1>Test de Evaluación Integral de la Memoria</h1>
+  <p>Autoevaluación orientativa sobre el funcionamiento de su memoria</p>
+</header>
+
+<div class="progreso-wrap oculto" id="progreso-wrap">
+  <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="barra"><div class="barra-relleno" id="barra-relleno"></div></div>
+  <div class="contador" id="contador" aria-live="polite">Pregunta 1 de 24</div>
+</div>
+
+<main class="contenedor">
+
+  <section id="pantalla-inicio" class="pantalla tarjeta intro activa">
+    <p>Este test explora seis dominios de la memoria: <strong>memoria de trabajo</strong>, <strong>a corto plazo</strong>, <strong>a largo plazo</strong>, <strong>episódica</strong>, <strong>semántica</strong> y <strong>prospectiva</strong>.</p>
+    <p>Son 24 preguntas cortas (unos 5 minutos). Responda pensando en las <strong>últimas 4 semanas</strong>, de la forma más honesta posible. No hay respuestas buenas ni malas, y sus respuestas no se guardan ni se envían a ningún lugar.</p>
+    <div class="aviso">Este test es <strong>orientativo y no es un diagnóstico médico</strong>. No reemplaza la valoración de un profesional de la salud.</div>
+    <div class="centro"><button class="btn-primario" id="btn-iniciar" style="margin-top:18px">Comenzar el test</button></div>
+  </section>
+
+  <section id="pantalla-preguntas" class="pantalla tarjeta">
+    <div id="zona-preguntas"></div>
+    <div class="navegacion">
+      <button class="btn-secundario" id="btn-anterior">Anterior</button>
+      <button class="btn-primario" id="btn-siguiente" disabled>Siguiente</button>
+    </div>
+  </section>
+
+  <section id="pantalla-resultado" class="pantalla tarjeta" aria-live="polite">
+    <div class="resultado-nivel">
+      <div class="puntaje" id="puntaje-total">0<span>/72</span></div>
+      <div class="etiqueta-nivel" id="etiqueta-nivel"></div>
+    </div>
+    <p id="mensaje-general" style="line-height:1.6;text-align:center"></p>
+    <div id="alerta-dominio" class="alerta oculto"></div>
+
+    <hr class="separador">
+    <h2 style="color:var(--azul);margin:0 0 12px;font-size:1.4rem">Resultado por dominio de memoria</h2>
+    <div id="zona-desglose"></div>
+
+    <hr class="separador">
+    <div class="recomendaciones">
+      <h2 style="color:var(--azul);margin:0;font-size:1.4rem">Recomendaciones generales</h2>
+      <ul id="lista-recomendaciones"></ul>
+    </div>
+
+    <hr class="separador">
+    <div class="aviso">Este resultado es <strong>orientativo</strong> y no reemplaza una evaluación neuropsicológica ni un diagnóstico médico. Si usted o su familia han notado cambios en su memoria, o si aparecieron de forma <strong>repentina</strong> (en días o pocas semanas), consulte pronto con un profesional de la salud.</div>
+
+    <div class="centro" style="margin-top:18px">
+      <a class="btn-whatsapp" id="btn-whatsapp" href="https://wa.me/573128886611" target="_blank" rel="noopener">💬 Agendar valoración por WhatsApp</a><br>
+      <button class="btn-secundario" id="btn-reiniciar" style="margin-top:14px">Repetir el test</button>
+    </div>
+    <p class="asesor" style="margin-top:20px">Asesor científico: Ricardo Londoño González</p>
+  </section>
+
+</main>
+
+<footer>
+  <a href="/">www.reinaelizabeth.com</a> · WhatsApp 312 888 6611<br>
+  Test de carácter orientativo y no diagnóstico. © Clínica Reina Elizabeth IPS.
+</footer>
+
+<script>
+const preguntas = [
+  ["Memoria de trabajo","¿Le cuesta mantener varias ideas o pasos en la mente mientras realiza una tarea (por ejemplo, seguir una receta o una serie de instrucciones)?"],
+  ["Memoria de trabajo","¿Pierde el hilo de lo que estaba haciendo si algo lo interrumpe brevemente?"],
+  ["Memoria de trabajo","¿Le cuesta hacer cálculos mentales sencillos (sumas, restas) sin apoyarse en papel o calculadora?"],
+  ["Memoria de trabajo","¿Olvida lo que iba a decir a mitad de una conversación?"],
+  ["Memoria a corto plazo","¿Olvida dónde dejó objetos de uso frecuente (llaves, celular, gafas) minutos después de dejarlos?"],
+  ["Memoria a corto plazo","¿Le cuesta recordar un número de teléfono o código recién mencionado sin anotarlo?"],
+  ["Memoria a corto plazo","¿Repite preguntas o comentarios que ya había hecho poco tiempo antes?"],
+  ["Memoria a corto plazo","¿Olvida el nombre de una persona que le acaban de presentar?"],
+  ["Memoria a largo plazo","¿Le cuesta recordar eventos importantes ocurridos hace meses o años?"],
+  ["Memoria a largo plazo","¿Ha notado dificultad para recordar información que antes tenía bien aprendida (fechas importantes, rutas conocidas)?"],
+  ["Memoria a largo plazo","¿Le cuesta reconocer lugares o personas que antes le resultaban familiares?"],
+  ["Memoria a largo plazo","¿Sus allegados le han comentado que olvida cosas que usted mismo vivió?"],
+  ["Memoria episódica","¿Le cuesta recordar los detalles de una conversación o reunión reciente (qué se dijo, quién estaba presente)?"],
+  ["Memoria episódica","¿Olvida detalles de actividades que realizó el día anterior?"],
+  ["Memoria episódica","¿Le cuesta recordar dónde estuvo o qué hizo en ocasiones especiales recientes (celebraciones, viajes cortos)?"],
+  ["Memoria episódica","¿Confunde el orden en que ocurrieron eventos recientes?"],
+  ["Memoria semántica","¿Le cuesta encontrar la palabra exacta que quiere usar al hablar?"],
+  ["Memoria semántica","¿Olvida el significado de palabras que antes conocía bien?"],
+  ["Memoria semántica","¿Le cuesta recordar datos generales de cultura básica que antes manejaba con facilidad?"],
+  ["Memoria semántica","¿Confunde nombres de objetos cotidianos o los llama de forma incorrecta?"],
+  ["Memoria prospectiva","¿Olvida citas, compromisos o eventos programados aunque los haya anotado?"],
+  ["Memoria prospectiva","¿Olvida hacer a su hora las rutinas diarias (tomar un medicamento, regar las plantas, pagar un recibo)?"],
+  ["Memoria prospectiva","¿Olvida realizar tareas que había planeado hacer más tarde (llamar, enviar algo, apagar un electrodoméstico)?"],
+  ["Memoria prospectiva","¿Necesita recordatorios frecuentes (notas, alarmas) para no olvidar tareas cotidianas?"]
+];
+const opciones = [["Nunca o casi nunca",0],["Rara vez",1],["Con frecuencia",2],["Casi siempre o siempre",3]];
+const N = preguntas.length, MAX = N * 3;
+let indice = 0, respuestas = new Array(N).fill(null);
+const $ = id => document.getElementById(id);
+
+function mostrar(id){
+  document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+  $(id).classList.add('activa');
+  $('progreso-wrap').classList.toggle('oculto', id !== 'pantalla-preguntas');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function progreso(){
+  const hechas = respuestas.filter(r => r !== null).length;
+  $('barra-relleno').style.width = (hechas / N * 100) + '%';
+  $('barra').setAttribute('aria-valuenow', hechas);
+  $('contador').textContent = `Pregunta ${indice + 1} de ${N}`;
+}
+
+function renderPregunta(){
+  const [dominio, texto] = preguntas[indice];
+  const zona = $('zona-preguntas');
+  zona.textContent = '';
+  const fs = document.createElement('fieldset');
+  const cat = document.createElement('span'); cat.className = 'categoria'; cat.textContent = dominio;
+  const lg = document.createElement('legend'); lg.textContent = `${indice + 1}. ${texto}`;
+  const ops = document.createElement('div'); ops.className = 'opciones';
+  opciones.forEach(([txt, val], i) => {
+    const lab = document.createElement('label'); lab.htmlFor = 'op' + i;
+    const inp = document.createElement('input');
+    inp.type = 'radio'; inp.name = 'pregunta'; inp.id = 'op' + i; inp.value = val;
+    if (respuestas[indice] === val){ inp.checked = true; lab.classList.add('seleccionada'); }
+    inp.addEventListener('change', () => {
+      respuestas[indice] = val;
+      ops.querySelectorAll('label').forEach(l => l.classList.remove('seleccionada'));
+      lab.classList.add('seleccionada');
+      $('btn-siguiente').disabled = false;
+      progreso();
+    });
+    lab.append(inp, document.createTextNode(' ' + txt));
+    ops.append(lab);
+  });
+  fs.append(cat, lg, ops);
+  zona.append(fs);
+  $('btn-anterior').disabled = indice === 0;
+  $('btn-siguiente').disabled = respuestas[indice] === null;
+  $('btn-siguiente').textContent = indice === N - 1 ? 'Ver resultado' : 'Siguiente';
+  progreso();
+}
+
+$('btn-iniciar').addEventListener('click', () => { mostrar('pantalla-preguntas'); renderPregunta(); });
+$('btn-anterior').addEventListener('click', () => { if (indice > 0){ indice--; renderPregunta(); } });
+$('btn-siguiente').addEventListener('click', () => {
+  if (respuestas[indice] === null) return;
+  if (indice < N - 1){ indice++; renderPregunta(); window.scrollTo({top:0}); }
+  else {
+    const falta = respuestas.indexOf(null);
+    if (falta !== -1){ indice = falta; renderPregunta(); return; }
+    mostrarResultado();
+  }
+});
+
+function mostrarResultado(){
+  const total = respuestas.reduce((a, b) => a + b, 0);
+  $('puntaje-total').innerHTML = '';
+  $('puntaje-total').append(String(total));
+  const sp = document.createElement('span'); sp.textContent = '/' + MAX; $('puntaje-total').append(sp);
+
+  let nivel, clase, msg;
+  if (total <= 24){
+    nivel = 'Funcionamiento dentro de lo esperado'; clase = 'nivel-bajo';
+    msg = 'Sus respuestas sugieren un funcionamiento de la memoria acorde a lo esperado, sin señales relevantes de dificultad en los dominios evaluados.';
+  } else if (total <= 48){
+    nivel = 'Dificultades leves a moderadas'; clase = 'nivel-medio';
+    msg = 'Sus respuestas sugieren algunas dificultades leves a moderadas. Una valoración profesional puede ayudar a revisar causas frecuentes y tratables, como el estrés, el sueño insuficiente o el estado de ánimo.';
+  } else {
+    nivel = 'Dificultades relevantes'; clase = 'nivel-alto';
+    msg = 'Sus respuestas sugieren dificultades relevantes en varios dominios de la memoria. Le recomendamos agendar una valoración con un profesional de la salud.';
+  }
+  $('etiqueta-nivel').textContent = nivel;
+  $('etiqueta-nivel').className = 'etiqueta-nivel ' + clase;
+  $('mensaje-general').textContent = msg;
+
+  const dominios = {};
+  preguntas.forEach(([d], i) => {
+    dominios[d] = dominios[d] || {suma:0, max:0};
+    dominios[d].suma += respuestas[i]; dominios[d].max += 3;
+  });
+  const zona = $('zona-desglose'); zona.textContent = '';
+  const altos = [];
+  Object.entries(dominios).forEach(([nombre, d]) => {
+    const pct = Math.round(d.suma / d.max * 100);
+    const color = pct > 66 ? 'var(--rojo)' : pct > 33 ? 'var(--amarillo)' : 'var(--verde)';
+    if (pct > 66) altos.push(nombre.toLowerCase());
+    const box = document.createElement('div'); box.className = 'barra-dominio';
+    const nm = document.createElement('div'); nm.className = 'nombre';
+    const a = document.createElement('span'); a.textContent = nombre;
+    const b = document.createElement('span'); b.textContent = `${d.suma}/${d.max}`;
+    nm.append(a, b);
+    const fondo = document.createElement('div'); fondo.className = 'fondo';
+    const rel = document.createElement('div'); rel.className = 'relleno';
+    rel.style.width = pct + '%'; rel.style.background = color;
+    fondo.append(rel); box.append(nm, fondo); zona.append(box);
+  });
+
+  const alerta = $('alerta-dominio');
+  if (altos.length && clase !== 'nivel-alto'){
+    alerta.textContent = 'Aunque el puntaje total no es alto, hay dificultad marcada en: ' + altos.join(', ') + '. Vale la pena comentarlo en una valoración profesional.';
+    alerta.classList.remove('oculto');
+  } else alerta.classList.add('oculto');
+
+  const rec = [
+    'Mantenga horarios regulares de sueño; el descanso es clave para consolidar la memoria.',
+    'Use agendas, alarmas o notas como apoyo para tareas y compromisos.',
+    'Haga actividades que estimulen la mente: lectura, juegos de lógica, aprender algo nuevo.',
+    'Mantenga una vida social activa; la interacción con otros favorece el funcionamiento cognitivo.',
+    'Practique actividad física con regularidad.',
+    'Si el estrés, la tristeza o la ansiedad son frecuentes, busque apoyo profesional: también afectan la memoria.'
+  ];
+  const ul = $('lista-recomendaciones'); ul.textContent = '';
+  rec.forEach(r => { const li = document.createElement('li'); li.textContent = r; ul.append(li); });
+
+  const texto = `Hola, acabo de hacer el test de memoria de Clínica Reina Elizabeth IPS (puntaje ${total}/${MAX}: ${nivel}) y quisiera agendar una valoración.`;
+  $('btn-whatsapp').href = 'https://wa.me/573128886611?text=' + encodeURIComponent(texto);
+
+  $('barra-relleno').style.width = '100%';
+  mostrar('pantalla-resultado');
+}
+
+$('btn-reiniciar').addEventListener('click', () => {
+  indice = 0; respuestas = new Array(N).fill(null);
+  mostrar('pantalla-inicio');
+});
+</script>
+</body>
+</html>
