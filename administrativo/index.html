@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administrativo · Reina Elizabeth IPS</title>
+<link rel="icon" href="/img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:400 16px/1.6 Roboto,system-ui,sans-serif;background:#F4F8FB;color:#1C2B39}
+header{background:#0B508B;color:#fff}header .w{display:flex;align-items:center;gap:14px;padding:12px 18px}header img{height:46px;width:auto}header b{display:block;font-size:1.1rem;line-height:1.2}header small{opacity:.9}header a,header button{color:#fff}
+.w{max-width:860px;margin:0 auto;padding:0 18px}.der{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:.92rem}
+header button{background:none;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+main.w{padding:34px 18px 60px}h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px;color:#0B3A66}p{margin:0 0 18px;color:#5D6B78}
+.caja{background:#fff;border:1px solid #DCE5EE;border-radius:14px;padding:24px;max-width:430px;margin:0 auto}
+label{display:block;font-weight:500;margin:14px 0 5px}input[type=email],input[type=password]{width:100%;font:inherit;padding:11px 12px;border:1px solid #8FA1B3;border-radius:8px}
+.chk{font-weight:400;display:flex;gap:8px;align-items:flex-start;font-size:.93rem}.chk input{margin-top:5px}
+.btn{display:inline-block;background:#0B508B;color:#fff;border:0;border-radius:8px;padding:11px 18px;font:700 1rem Roboto,sans-serif;cursor:pointer;text-decoration:none}.btn[disabled]{opacity:.6}.btn.sec{background:#fff;color:#0B508B;box-shadow:inset 0 0 0 2px #0B508B}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #4A9BE8;outline-offset:2px}
+.fila{background:#fff;border:1px solid #DCE5EE;border-radius:14px;padding:18px 20px;margin:0 0 14px;display:flex;gap:18px;align-items:center;justify-content:space-between}.fila h2{font-size:1.1rem;margin:0;color:#0B508B}.fila p{margin:2px 0 0;font-size:.95rem}.fila small{color:#5D6B78;font-weight:400}
+.fila .btn{flex:none}#error{color:#B3261E;font-weight:500;min-height:1.6em;margin:12px 0 0}[hidden]{display:none!important}
+@media(max-width:620px){.fila{flex-direction:column;align-items:stretch;text-align:left}.fila .btn{text-align:center}header .w{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="/img/logo.png" alt=""><div><b>Reina Elizabeth IPS</b><small>Administrativo · privado</small></div><div class="der"><a href="/">Volver a la página</a><button id="salir" type="button" hidden>Salir</button></div></div></header>
+<main class="w">
+<section id="entrar" hidden><form class="caja" id="f"><h1>Entrar</h1><p>Con el mismo correo y la misma contraseña del panel de esta página.</p>
+<label for="c">Correo</label><input id="c" type="email" autocomplete="username" value="contacto@reinaelizabeth.com" required>
+<label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password" required>
+<label class="chk"><input id="r" type="checkbox"> Recordar en este equipo (no lo marque en computadores ajenos)</label>
+<p style="margin:18px 0 10px"><button class="btn" id="b">Entrar</button></p><a href="/admin/">¿Olvidó su contraseña? Cámbiela en el panel</a></form></section>
+<section id="docs" hidden><h1>Documentos administrativos</h1><p>Solo los ve quien entra con la contraseña del panel.</p><div id="lista"></div></section>
+<p id="error" role="alert"></p>
+</main>
+<script>
+(function(){
+var SITIO='reinaelizabeth',CLAVE='panel-reina-elizabeth-web-sesion',ING='https://skynetgenesis.com/ingreso/',$=function(i){return document.getElementById(i)};
+function leer(){try{return localStorage.getItem(CLAVE)||sessionStorage.getItem(CLAVE)||''}catch(e){return ''}}
+function borrar(){try{localStorage.removeItem(CLAVE);sessionStorage.removeItem(CLAVE)}catch(e){}}
+var mem='';
+function pedir(url,d){d.sitio=SITIO;return fetch(ING+url+'?sitio='+SITIO,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),cache:'no-store'}).catch(function(){throw new Error('No hay conexión. Intente de nuevo.')}).then(function(r){if(r.ok)return r;return r.json().catch(function(){return {}}).then(function(j){var e=new Error(j.error||'No se pudo conectar. Intente de nuevo.');e.status=r.status;throw e})})}
+function fallo(e){$('error').textContent=e.message;if(e.status===401&&$('entrar').hidden){borrar();mem='';ver(false)}}
+function ver(d){$('docs').hidden=!d;$('salir').hidden=!d;$('entrar').hidden=d}
+function peso(b){return b>1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.round(b/1e3)+' KB'}
+function fila(t,n,extra,boton){var f=document.createElement('div'),a=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');f.className='fila';h.textContent=t+' ';if(extra){var s=document.createElement('small');s.textContent=extra;h.appendChild(s)}p.textContent=n;a.appendChild(h);a.appendChild(p);f.appendChild(a);f.appendChild(boton);$('lista').appendChild(f)}
+function lista(){return pedir('documentos.php',{accion:'lista',sesion:mem}).then(function(r){return r.json()}).then(function(j){
+$('lista').textContent='';
+j.docs.forEach(function(d){var b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Descargar';b.setAttribute('aria-label','Descargar '+d.titulo);
+b.onclick=function(){b.disabled=true;b.textContent='Descargando…';$('error').textContent='';pedir('documentos.php',{accion:'bajar',id:d.id,sesion:mem}).then(function(r){return r.blob()}).then(function(x){var u=URL.createObjectURL(x),a=document.createElement('a');a.href=u;a.download=d.archivo;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}).catch(fallo).then(function(){b.disabled=false;b.textContent='Descargar'})};
+fila(d.titulo,d.nota,(/pdf$/.test(d.archivo)?'PDF':'ZIP')+' · '+peso(d.bytes),b)});
+j.enlaces.forEach(function(e){var a=document.createElement('a');a.className='btn sec';a.href=e.url;a.target='_blank';a.rel='noopener';a.textContent='Abrir';a.setAttribute('aria-label','Abrir '+e.titulo);fila(e.titulo,e.nota,'',a)});ver(true)})}
+$('f').onsubmit=function(ev){ev.preventDefault();$('error').textContent='';$('b').disabled=true;var rec=$('r').checked;
+pedir('api.php',{accion:'entrar',correo:$('c').value.trim(),clave:$('p').value,recordar:rec}).then(function(r){return r.json()}).then(function(j){mem=j.sesion;borrar();try{(rec?localStorage:sessionStorage).setItem(CLAVE,mem)}catch(e){}$('p').value='';return lista()}).catch(fallo).then(function(){$('b').disabled=false})};
+$('salir').onclick=function(){pedir('api.php',{accion:'salir',sesion:mem}).catch(function(){});borrar();mem='';$('lista').textContent='';ver(false)};
+mem=leer();if(mem)lista().catch(function(e){if(e.status===401){borrar();mem='';ver(false)}else{ver(false);fallo(e)}});else ver(false);
+})();
+</script>
+</body>
+</html>

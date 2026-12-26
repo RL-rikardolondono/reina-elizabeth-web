@@ -57,6 +57,8 @@ SITIO = {
         ('Noticias', '/noticias/'),
         ('Nuestra institución', [('Quiénes somos', '/institucion/'), ('SG-SST', '/institucion/#sgsst'), ('Trabaja con nosotros', '/institucion/#trabaja'),
                                  ('Soporte y asistencia (OsTicket)', f'{RAIZ}/osticketsoportealcliente/scp/login.php'), ('Contacto', '/#contacto')]),
+        ('Administrativo', [('Documentos administrativos', '/administrativo/', 'Privado · contraseña del panel'), ('Manual de marca', '/administrativo/#manual', 'Privado · logos, colores, letras y textos'),
+                            ('Dashboard Control', 'https://clinica-ia.skynetgenesis.com/', 'El estado de la Clínica, en Clínica-IA')]),
         ('Funcionarios', [('Agenda-IA', 'https://agenda-ia.skynetgenesis.com/', 'Agenda de trabajo y tareas'), ('Biofile', 'https://reina.biofile.com.co/IniciarSesion.aspx?ReturnUrl=%2f'),
                           ('Control Integración', 'https://carteraintegracion.reinaelizabeth.com/'), ('Cotizaciones RE', f'{RAIZ}/cotizacion/cotizacion-reina-elizabeth.html'),
                           ('Certificado Médico Escolar', f'{RAIZ}/certificado-medico.html'), ('Formatos Médicos', f'{RAIZ}/formatosmedicos/'),
