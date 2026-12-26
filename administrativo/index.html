@@ -36,7 +36,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #4A9B
 </main>
 <script>
 (function(){
-var SITIO='reinaelizabeth',CLAVE='panel-reina-elizabeth-web-sesion',ING='https://skynetgenesis.com/ingreso/',$=function(i){return document.getElementById(i)};
+var SITIO='reinaelizabeth',CLAVE='panel-reina-elizabeth-web-sesion',ING='https://skynetgenesis.com/',$=function(i){return document.getElementById(i)};
 function leer(){try{return localStorage.getItem(CLAVE)||sessionStorage.getItem(CLAVE)||''}catch(e){return ''}}
 function borrar(){try{localStorage.removeItem(CLAVE);sessionStorage.removeItem(CLAVE)}catch(e){}}
 var mem='';
@@ -45,15 +45,15 @@ function fallo(e){$('error').textContent=e.message;if(e.status===401&&$('entrar'
 function ver(d){$('docs').hidden=!d;$('salir').hidden=!d;$('entrar').hidden=d}
 function peso(b){return b>1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.round(b/1e3)+' KB'}
 function fila(t,n,extra,boton){var f=document.createElement('div'),a=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');f.className='fila';h.textContent=t+' ';if(extra){var s=document.createElement('small');s.textContent=extra;h.appendChild(s)}p.textContent=n;a.appendChild(h);a.appendChild(p);f.appendChild(a);f.appendChild(boton);$('lista').appendChild(f)}
-function lista(){return pedir('documentos.php',{accion:'lista',sesion:mem}).then(function(r){return r.json()}).then(function(j){
+function lista(){return pedir('documentos-webs/documentos.php',{accion:'lista',sesion:mem}).then(function(r){return r.json()}).then(function(j){
 $('lista').textContent='';
 j.docs.forEach(function(d){var b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Descargar';b.setAttribute('aria-label','Descargar '+d.titulo);
-b.onclick=function(){b.disabled=true;b.textContent='Descargando…';$('error').textContent='';pedir('documentos.php',{accion:'bajar',id:d.id,sesion:mem}).then(function(r){return r.blob()}).then(function(x){var u=URL.createObjectURL(x),a=document.createElement('a');a.href=u;a.download=d.archivo;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}).catch(fallo).then(function(){b.disabled=false;b.textContent='Descargar'})};
+b.onclick=function(){b.disabled=true;b.textContent='Descargando…';$('error').textContent='';pedir('documentos-webs/documentos.php',{accion:'bajar',id:d.id,sesion:mem}).then(function(r){return r.blob()}).then(function(x){var u=URL.createObjectURL(x),a=document.createElement('a');a.href=u;a.download=d.archivo;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}).catch(fallo).then(function(){b.disabled=false;b.textContent='Descargar'})};
 fila(d.titulo,d.nota,(/pdf$/.test(d.archivo)?'PDF':'ZIP')+' · '+peso(d.bytes),b)});
 j.enlaces.forEach(function(e){var a=document.createElement('a');a.className='btn sec';a.href=e.url;a.target='_blank';a.rel='noopener';a.textContent='Abrir';a.setAttribute('aria-label','Abrir '+e.titulo);fila(e.titulo,e.nota,'',a)});ver(true)})}
 $('f').onsubmit=function(ev){ev.preventDefault();$('error').textContent='';$('b').disabled=true;var rec=$('r').checked;
-pedir('api.php',{accion:'entrar',correo:$('c').value.trim(),clave:$('p').value,recordar:rec}).then(function(r){return r.json()}).then(function(j){mem=j.sesion;borrar();try{(rec?localStorage:sessionStorage).setItem(CLAVE,mem)}catch(e){}$('p').value='';return lista()}).catch(fallo).then(function(){$('b').disabled=false})};
-$('salir').onclick=function(){pedir('api.php',{accion:'salir',sesion:mem}).catch(function(){});borrar();mem='';$('lista').textContent='';ver(false)};
+pedir('ingreso/api.php',{accion:'entrar',correo:$('c').value.trim(),clave:$('p').value,recordar:rec}).then(function(r){return r.json()}).then(function(j){mem=j.sesion;borrar();try{(rec?localStorage:sessionStorage).setItem(CLAVE,mem)}catch(e){}$('p').value='';return lista()}).catch(fallo).then(function(){$('b').disabled=false})};
+$('salir').onclick=function(){pedir('ingreso/api.php',{accion:'salir',sesion:mem}).catch(function(){});borrar();mem='';$('lista').textContent='';ver(false)};
 mem=leer();if(mem)lista().catch(function(e){if(e.status===401){borrar();mem='';ver(false)}else{ver(false);fallo(e)}});else ver(false);
 })();
 </script>
