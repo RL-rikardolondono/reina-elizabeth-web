@@ -39,3 +39,6 @@ nav.menu a.cta,nav.menu .dd>button.cta{background:var(--naranja);color:var(--cta
 .volver{display:inline-flex;gap:6px;align-items:center;font-weight:700;text-decoration:none;margin-top:18px}
 .marca img.ancho{width:auto;height:46px;border-radius:6px}
 
+
+/* Menú con «Administrativo»: que el logo y las opciones quepan sin montarse (25 dic 2026) */
+@media(min-width:1181px){header.top .wrap{max-width:1400px}.marca{white-space:nowrap;flex:none}nav.menu>a,nav.menu .dd>button{padding:10px 6px;font-size:.86rem}nav.menu .dd:nth-last-child(2) .sub{left:auto;right:0}}

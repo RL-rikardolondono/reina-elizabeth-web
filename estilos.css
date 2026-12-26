@@ -152,3 +152,5 @@ nav.menu a.cta,nav.menu .dd>button.cta{background:var(--naranja);color:var(--cta
 
 
 .marca span{color:#A9D0F5}.marca img{width:auto;height:52px}.etq{color:#fff}.pill.n{color:#fff}.cifra{border-top-color:var(--celeste)}
+/* Menú con «Administrativo»: que el logo y las opciones quepan sin montarse (25 dic 2026) */
+@media(min-width:1181px){header.top .wrap{max-width:1400px}.marca{white-space:nowrap;flex:none}nav.menu>a,nav.menu .dd>button{padding:10px 6px;font-size:.86rem}nav.menu .dd:nth-last-child(2) .sub{left:auto;right:0}}
